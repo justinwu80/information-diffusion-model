@@ -1,0 +1,85 @@
+[data-testid="stMainBlockContainer"] {
+    max-width: 92rem;
+    padding-top: 3.7rem;
+}
+
+.st-key-dashboard_header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(1.35rem, 3.6vw, 3.15rem);
+    border: 1px solid #284b5b;
+    border-radius: 1rem;
+    background: radial-gradient(ellipse at 90% 15%, #21605c 0%, transparent 55%),
+                linear-gradient(112deg, #102635 0%, #163e49 100%);
+}
+
+.st-key-dashboard_header::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: linear-gradient(#e9fff6 1px, transparent 1px),
+                      linear-gradient(90deg, #e9fff6 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(90deg, transparent 36%, #000);
+    opacity: 0.12;
+    pointer-events: none;
+    content: "";
+}
+
+.st-key-dashboard_header h1 {
+    padding: 0;
+    color: #f7fffc;
+    font-size: clamp(2rem, 3.55vw, 3.45rem);
+    letter-spacing: -0.045em;
+    line-height: 1.06;
+}
+
+.st-key-dashboard_header p {
+    max-width: 42rem;
+    margin: 0;
+    color: #dcefeb;
+    font-size: clamp(0.98rem, 1.5vw, 1.15rem);
+    line-height: 1.5;
+}
+
+.st-key-metric_grid [data-testid="stMetricValue"] {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+}
+
+.st-key-metric_grid [data-testid="stMetricDelta"] {
+    font-size: 0.82rem;
+}
+
+.st-key-findings {
+    border-inline-start: 3px solid #469a8d;
+}
+
+@media (max-width: 1080px) {
+    .st-key-metric_grid [data-testid="stHorizontalBlock"] {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .st-key-metric_grid [data-testid="stColumn"] {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 780px) {
+    [data-testid="stMainBlockContainer"] {
+        padding-top: 3.3rem;
+        padding-inline: 1rem;
+    }
+
+    .st-key-chart_grid [data-testid="stHorizontalBlock"] {
+        flex-direction: column;
+    }
+
+    .st-key-chart_grid [data-testid="stColumn"] {
+        width: 100%;
+        min-width: 0;
+    }
+}

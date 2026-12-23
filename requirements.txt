@@ -1,0 +1,9 @@
+pandas>=2.2
+numpy>=1.26
+matplotlib>=3.8
+statsmodels>=0.14
+scipy>=1.11
+yfinance>=0.2.54
+lxml>=5.0
+streamlit>=1.68,<2
+plotly>=5.20

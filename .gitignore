@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Generated data & results (re-created on demand)
+data/cache/
+output/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Streamlit secrets (never commit)
+.streamlit/secrets.toml
