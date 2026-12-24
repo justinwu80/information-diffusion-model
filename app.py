@@ -22,7 +22,7 @@ st.set_page_config(page_title="Information Diffusion Model", page_icon="📈", l
 PROJECT_DIR = Path(__file__).resolve().parent
 DEFAULT_DRAWS = 400
 SIMULATION_DEFAULTS = dict(lam=0.25, n_events=500, post=20, leak=0.0,
-                           noise_sd=0.015, surprise_noise=0.02, seed=0)
+                           noise_sd=0.015, surprise_noise=0.02, seed=5)
 st.html(PROJECT_DIR / "assets" / "dashboard.css")
 
 
@@ -232,8 +232,11 @@ if np.isfinite(est["ipt"]) and not res["unreliable"] and not by_reaction:
         pieces.append(f"About **{(1 - est['drift_share']):.0%}** of the {K}-{u} move happens in the "
                       f"event bar.")
     else:
-        pieces.append(f"The event-bar move is larger than the full {K}-{u} move: on average, prices "
-                      "gave some of it back.")
+        # only call it a reversal if both the average path and the lagged regression support it
+        reversal = hi["drift_share"] < 0 and d["b"] < 0 and d["p"] < 0.05
+        pieces.append(f"The event-bar move is larger than the full {K}-{u} move"
+                      + (": on average, prices gave some of it back." if reversal
+                         else ", but the evidence for a reversal is not conclusive."))
 if np.isfinite(d["p"]):
     pieces.append(f"From {u} 1 to {u} {K} the lagged regression shows {drift_txt} "
                   f"(t = {d['t']:.2f}): {verdict}.")
