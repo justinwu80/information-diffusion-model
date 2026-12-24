@@ -23,6 +23,11 @@ PROJECT_DIR = Path(__file__).resolve().parent
 DEFAULT_DRAWS = 400
 SIMULATION_DEFAULTS = dict(lam=0.25, n_events=500, post=20, leak=0.0,
                            noise_sd=0.015, surprise_noise=0.02, seed=5)
+# saved result of `python run_earnings.py`; update it with the README when that study is re-run
+FULL_EARNINGS_RESULT = (
+    "In the full 60-company study (about 3,330 events, December 2026), prices moved **72 bp** "
+    "toward the EPS surprise on the event day (placebo p < 0.01), with no significant drift over "
+    "the next 20 days (placebo p = 0.40).")
 st.html(PROJECT_DIR / "assets" / "dashboard.css")
 
 
@@ -158,6 +163,13 @@ if res["n_clusters"] is not None:
     run_context.append(f"{res['n_clusters']:,} trading dates in the signed sample")
     run_context.append("Signed by EPS surprise" if not study.x_is_return else "Signed by event-bar reaction")
 st.caption(" · ".join(run_context))
+if run_kind == "Earnings":
+    run_settings = previous_request[1]
+    n_stocks = len(run_settings["tickers"])
+    if (run_settings["freq"] == "1d" and not by_reaction
+            and set(run_settings["tickers"]) != set(EARNINGS_TICKERS)):
+        st.info(f"This run covers {n_stocks} {'stock' if n_stocks == 1 else 'stocks'}, so its numbers "
+                f"differ from the main result. {FULL_EARNINGS_RESULT}", icon=":material/info:")
 if placebo is not None and not placebo.has_signal:
     st.warning(NO_SIGNAL)
 if by_reaction:
