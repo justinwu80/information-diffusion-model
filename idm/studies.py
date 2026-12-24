@@ -19,7 +19,10 @@ from .simulate import simulate_panel
 
 EARNINGS_TICKERS = ["AAPL", "MSFT", "AMZN", "GOOGL", "META", "NVDA", "JPM", "JNJ", "XOM",
                     "WMT", "PG", "KO", "DIS", "NFLX", "INTC", "CSCO", "PFE", "HD", "NKE",
-                    "BA", "ORCL", "ADBE", "CRM", "MCD", "CAT", "GS", "UNH", "COST", "PEP", "T"]
+                    "BA", "ORCL", "ADBE", "CRM", "MCD", "CAT", "GS", "UNH", "COST", "PEP", "T",
+                    "V", "MA", "BAC", "WFC", "MS", "AXP", "LLY", "MRK", "ABBV", "ABT", "AMGN",
+                    "GILD", "CVX", "COP", "LOW", "TGT", "SBUX", "TSLA", "AMD", "QCOM", "TXN",
+                    "AVGO", "IBM", "GE", "HON", "UPS", "LMT", "VZ", "CMCSA", "NEE"]
 FOMC_ASSETS = ["SPY", "TLT", "GLD", "UUP", "QQQ", "IWM", "IEF", "HYG"]
 
 # window defaults: (pre, post, estimation window, unit)

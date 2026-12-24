@@ -33,7 +33,7 @@ speed λ and drift share, plus bootstrap confidence intervals for the difference
 
 ```bash
 python run_simulation.py           # 1. check the estimators recover a KNOWN speed
-python run_earnings.py             # 2. 30 large caps, ~1,660 earnings events, daily, + placebo test
+python run_earnings.py             # 2. 60 large caps, ~3,330 earnings events, daily, + placebo test
 python run_earnings.py --sign reaction
 python run_earnings.py --compare-surprises
 python run_fomc.py                 # 3. FOMC -> SPY, TLT, GLD, UUP, daily (2015-2026)
@@ -141,13 +141,13 @@ the same date move together. The study then compares:
 - **Simulation:** when events are signed by a surprise measure, both λ estimators track the truth
   closely (at λ = 0.1 they average 0.100 and 0.099). Signed by the first reaction, the same
   markets give 0.55 on average.
-- **Large-cap earnings, signed by EPS surprise (daily):** the event bar moves 65 bp in the
-  direction of the surprise, against about −1 bp on placebo days (p < 0.01). λ = 1.00
-  (95% CI 0.80 to 1.00), with **no significant drift** over days 1–20 (t = −0.6). At daily
-  resolution the direction of the surprise is priced in on the first day.
-- **Large-cap earnings, signed by reaction (daily):** the event bar moves 404 bp, 4.5× the placebo
-  days. There is a small continuation of +0.12 of the event-bar move over days 1–20
-  (t = 3.1 with date clustering, placebo p < 0.01).
+- **Large-cap earnings, signed by EPS surprise (daily, 60 companies):** the event bar moves 72 bp
+  in the direction of the surprise, against about −1 bp on placebo days (p < 0.01). λ = 0.88
+  (95% CI 0.68 to 1.00), with **no significant drift** over days 1–20 (t = 1.0, placebo p = 0.40).
+  At daily resolution most of the surprise is priced in on the first day.
+- **Large-cap earnings, signed by reaction (daily, 60 companies):** the event bar moves 386 bp,
+  4.1× the placebo days. There is a small continuation of +0.12 of the event-bar move over
+  days 1–20 (t = 4.2 with date clustering, placebo p < 0.01).
 - **FOMC (daily):** GLD and UUP move more than on ordinary days (p < 0.01). **SPY and TLT do not**
   (p = 0.11 and 0.20), so this sample says little about how fast they absorb the news. No asset
   shows significant later drift. SPY's average 5-day return before meetings is about +20 bp
