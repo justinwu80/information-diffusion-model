@@ -4,6 +4,8 @@ An interactive event-study dashboard for exploring how quickly prices absorb
 earnings announcements and Federal Reserve decisions. Compare signed abnormal
 returns, estimate adjustment speed, inspect lagged regressions, and export results.
 
+**[Open the live dashboard](https://information-diffusion-model.streamlit.app/)**
+
 ![Four analysis charts showing signed abnormal returns, a partial-adjustment fit, lagged slopes, and abnormal activity for a simulated market](assets/simulation-preview.png)
 
 *Example results from the simulation that opens in the dashboard.*
