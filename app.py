@@ -35,9 +35,17 @@ st.html(PROJECT_DIR / "assets" / "dashboard.css")
 # cached runners (keyed on plain parameters so Streamlit can hash them)
 # ---------------------------------------------------------------------------
 @st.cache_data(show_spinner=False)
-def run_earnings(tickers: tuple, freq, pre, post, sign_mode, n_boot, compare_surprises,
-                 _progress=None):
-    study = earnings_study(list(tickers), freq, pre, post, sign_mode, progress=_progress)
+def run_earnings(tickers: tuple, freq, pre, post, sign_mode, n_boot, compare_surprises):
+    # created in here because Streamlit cannot replay a cached call that draws on an outside element
+    progress = st.empty()
+
+    def show_progress(i, n, ticker):
+        progress.progress(i / n, text=f"Loading {ticker} ({i + 1} of {n})")
+
+    try:
+        study = earnings_study(list(tickers), freq, pre, post, sign_mode, progress=show_progress)
+    finally:
+        progress.empty()
     return study, compute(study, n_boot, compare_surprises=compare_surprises)
 
 
@@ -125,14 +133,7 @@ if run:
             if kind == "Earnings":
                 if not settings["tickers"]:
                     raise ValueError("Choose at least one stock in the sidebar.")
-                progress = st.empty()
-                try:
-                    def show_progress(i, n, ticker):
-                        progress.progress(i / n, text=f"Loading {ticker} ({i + 1} of {n})")
-
-                    result = run_earnings(**settings, n_boot=n_boot, _progress=show_progress)
-                finally:
-                    progress.empty()
+                result = run_earnings(**settings, n_boot=n_boot)
             elif kind == "FOMC":
                 result = run_fomc(**settings, n_boot=n_boot)
             else:
